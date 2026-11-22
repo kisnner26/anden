@@ -97,3 +97,16 @@ describe('asientosDe', () => {
     expect(asientosDe('micro15')).not.toBe(asientosDe('micro15'));
   });
 });
+
+describe('la Yutong V6 de 19 pasajeros', () => {
+  const asientos = asientosDe('yutong19');
+  const porNumero = (n: number) => asientos.find((a) => a.numero === n);
+  const enFila = (fila: number) => asientos.filter((a) => a.fila === fila);
+
+  it('tiene 19 asientos de pasajero y un volante para el chofer', () => {
+    expect(asientos).toHaveLength(19);
+    expect(PLANOS.yutong19.flat().filter((c) => c === 'volante')).toHaveLength(
+      1,
+    );
+  });
+});
