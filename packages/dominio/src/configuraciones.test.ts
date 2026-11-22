@@ -192,4 +192,8 @@ describe('la Yutong V6 de 19 pasajeros', () => {
       [3, 3],
     ]);
   });
+
+  it('la fila 4 no tiene asiento suelto a la derecha', () => {
+    expect(enFila(4).some((a) => a.columna === 3)).toBe(false);
+  });
 });
