@@ -206,4 +206,18 @@ describe('la Yutong V6 de 19 pasajeros', () => {
       [4, 2],
     ]);
   });
+
+  it('los reclinables se numeran después de las filas y antes de la banca del fondo', () => {
+    const ultimoFijo = Math.max(
+      ...asientos
+        .filter((a) => a.tipo !== 'reclinable' && a.fila < 5)
+        .map((a) => a.numero),
+    );
+    const reclinables = asientos
+      .filter((a) => a.tipo === 'reclinable')
+      .map((a) => a.numero);
+    expect(ultimoFijo).toBe(12);
+    expect(reclinables).toEqual([13, 14, 15]);
+    expect(Math.min(...enFila(5).map((a) => a.numero))).toBe(16);
+  });
 });
