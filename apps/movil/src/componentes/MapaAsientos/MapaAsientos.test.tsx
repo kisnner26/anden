@@ -144,4 +144,48 @@ describe('MapaAsientos', () => {
     expect(pantalla.getAllByLabelText(/le pega el sol/)).toHaveLength(1);
     expect(pantalla.getByLabelText(/^Asiento 3,.*le pega el sol/)).toBeTruthy();
   });
+
+  it('dibuja los 19 asientos de la Yutong V6', async () => {
+    const pantalla = await render(
+      <MapaAsientos
+        alElegir={() => undefined}
+        configuracion="yutong19"
+        elegidos={[]}
+        estados={new Map()}
+      />,
+    );
+    expect(pantalla.getAllByLabelText(/^Asiento \d+,/)).toHaveLength(19);
+  });
+
+  it('anuncia como plegables los asientos 7, 10 y 14 de la Yutong', async () => {
+    const pantalla = await render(
+      <MapaAsientos
+        alElegir={() => undefined}
+        configuracion="yutong19"
+        elegidos={[]}
+        estados={new Map()}
+      />,
+    );
+    for (const n of [7, 10, 14]) {
+      expect(
+        pantalla.getByLabelText(`Asiento ${n}, plegable, libre`),
+      ).toBeTruthy();
+    }
+  });
+
+  it('un asiento plegable libre se puede elegir', async () => {
+    const alElegir = jest.fn();
+    const pantalla = await render(
+      <MapaAsientos
+        alElegir={alElegir}
+        configuracion="yutong19"
+        elegidos={[]}
+        estados={new Map()}
+      />,
+    );
+    await fireEvent.press(
+      pantalla.getByLabelText('Asiento 10, plegable, libre'),
+    );
+    expect(alElegir).toHaveBeenCalledWith(10);
+  });
 });
