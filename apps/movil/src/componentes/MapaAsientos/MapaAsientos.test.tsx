@@ -157,7 +157,7 @@ describe('MapaAsientos', () => {
     expect(pantalla.getAllByLabelText(/^Asiento \d+,/)).toHaveLength(19);
   });
 
-  it('anuncia como reclinables los asientos 7, 10 y 14 de la Yutong', async () => {
+  it('anuncia como reclinables los asientos 13, 14 y 15 de la Yutong', async () => {
     const pantalla = await render(
       <MapaAsientos
         alElegir={() => undefined}
@@ -166,7 +166,7 @@ describe('MapaAsientos', () => {
         estados={new Map()}
       />,
     );
-    for (const n of [7, 10, 14]) {
+    for (const n of [13, 14, 15]) {
       expect(
         pantalla.getByLabelText(`Asiento ${n}, reclinable, libre`),
       ).toBeTruthy();
@@ -184,8 +184,8 @@ describe('MapaAsientos', () => {
       />,
     );
     await fireEvent.press(
-      pantalla.getByLabelText('Asiento 10, reclinable, libre'),
+      pantalla.getByLabelText('Asiento 14, reclinable, libre'),
     );
-    expect(alElegir).toHaveBeenCalledWith(10);
+    expect(alElegir).toHaveBeenCalledWith(14);
   });
 });
