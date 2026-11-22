@@ -220,4 +220,19 @@ describe('la Yutong V6 de 19 pasajeros', () => {
     expect(reclinables).toEqual([13, 14, 15]);
     expect(Math.min(...enFila(5).map((a) => a.numero))).toBe(16);
   });
+
+  it('las filas se numeran de dos en dos: 3 y 4, 5 y 6, 8 y 9, 11 y 12', () => {
+    expect(
+      [1, 2, 3, 4].map((f) =>
+        enFila(f)
+          .filter((a) => a.columna <= 1)
+          .map((a) => a.numero),
+      ),
+    ).toEqual([
+      [3, 4],
+      [5, 6],
+      [8, 9],
+      [11, 12],
+    ]);
+  });
 });
