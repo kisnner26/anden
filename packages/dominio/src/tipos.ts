@@ -24,7 +24,12 @@ export const ESTADOS_VIAJE = [
 ] as const;
 export type EstadoViaje = (typeof ESTADOS_VIAJE)[number];
 
-export const TIPOS_ASIENTO = ['ventana', 'pasillo', 'preferencial'] as const;
+export const TIPOS_ASIENTO = [
+  'ventana',
+  'pasillo',
+  'plegable',
+  'preferencial',
+] as const;
 export type TipoAsiento = (typeof TIPOS_ASIENTO)[number];
 
 export const ESTADOS_BOLETO = [
