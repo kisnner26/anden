@@ -25,8 +25,11 @@ describe.each(CONFIGURACIONES_BUS)('configuración %s', (configuracion) => {
     );
   });
 
-  it('numera de arriba abajo y de izquierda a derecha', () => {
-    const posiciones = asientos.map((a) => a.fila * 100 + a.columna);
+  it('numera de arriba abajo y de izquierda a derecha, salvo los reclinables', () => {
+    const fijos = asientos.filter((a) => a.tipo !== 'reclinable');
+    const posiciones = fijos
+      .filter((a) => a.fila < plano.length - 1)
+      .map((a) => a.fila * 100 + a.columna);
     expect(posiciones).toEqual([...posiciones].sort((a, b) => a - b));
   });
 
@@ -165,8 +168,8 @@ describe('la Yutong V6 de 19 pasajeros', () => {
     expect(preferenciales).toEqual([1, 2, 3, 4]);
   });
 
-  it('los asientos reclinables son el 7, el 10 y el 14', () => {
-    expect([7, 10, 14].map((n) => porNumero(n)?.tipo)).toEqual([
+  it('los asientos reclinables son el 13, el 14 y el 15', () => {
+    expect([13, 14, 15].map((n) => porNumero(n)?.tipo)).toEqual([
       'reclinable',
       'reclinable',
       'reclinable',

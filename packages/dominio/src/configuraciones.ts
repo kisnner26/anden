@@ -39,11 +39,11 @@ export const PLANOS: Record<ConfiguracionBus, Plano> = {
     'AAAAA',
   ]),
   /**
-   * la Yutong V6 de los interlocales, 19 pasajeros y el chofer: adelante el volante y dos copilotos; luego cuatro filas con
-   * dos asientos a la izquierda, un asiento reclinable hacia el pasillo en las filas 2, 3 y 4, dos asientos sueltos a la
-   * derecha (uno detrás del otro, tras la puerta) y al fondo una banca de cuatro
+   * la Yutong V6 de los interlocales, 19 pasajeros y el chofer, como en el croquis del bus real: adelante el volante y dos
+   * copilotos; luego cuatro filas con dos asientos a la izquierda; un asiento reclinable hacia el pasillo en las filas 2, 3
+   * y 4; dos asientos sueltos a la derecha, uno detrás del otro, junto a las filas 2 y 3; y al fondo una banca de cuatro
    */
-  yutong19: plano(['VAA_', 'AA.P', 'AAJP', 'AAJA', 'AAJA', 'AAAA']),
+  yutong19: plano(['VAA_', 'AA.P', 'AAJA', 'AAJA', 'AAJ_', 'AAAA']),
   bus45: plano([
     'V__PP',
     'AA.AA',
@@ -64,14 +64,15 @@ export const PLANOS: Record<ConfiguracionBus, Plano> = {
 const FILAS_PREFERENCIALES = 2;
 
 /**
- * asientos de la configuración numerados desde 1, de arriba abajo y de izquierda a derecha.
+ * asientos de la configuración numerados desde 1, de arriba abajo y de izquierda a derecha. Los reclinables, si los hay,
+ * se numeran después de los demás asientos y antes de los de la última fila (la banca del fondo), como en los buses reales.
  * preferencial: las primeras filas con asientos; reclinable: los asientos que se abren hacia el pasillo; ventana: las
  * columnas de los bordes; el resto, pasillo.
  */
 export function asientosDe(configuracion: ConfiguracionBus): Asiento[] {
   const filas = PLANOS[configuracion];
   const ultimaColumna = (filas[0]?.length ?? 1) - 1;
-  const asientos: Asiento[] = [];
+  const encontrados: Omit<Asiento, 'numero'>[] = [];
   let filasConAsientos = 0;
 
   filas.forEach((celdas, fila) => {
@@ -86,9 +87,26 @@ export function asientosDe(configuracion: ConfiguracionBus): Asiento[] {
       if (filasConAsientos <= FILAS_PREFERENCIALES) tipo = 'preferencial';
       else if (celda === 'reclinable') tipo = 'reclinable';
       else if (columna === 0 || columna === ultimaColumna) tipo = 'ventana';
-      asientos.push({ numero: asientos.length + 1, fila, columna, tipo });
+      encontrados.push({ fila, columna, tipo });
     });
   });
 
-  return asientos;
+  const hayReclinables = encontrados.some((a) => a.tipo === 'reclinable');
+  const ultimaFila = Math.max(...encontrados.map((a) => a.fila));
+  const ordenados = hayReclinables
+    ? [
+        ...encontrados.filter(
+          (a) => a.tipo !== 'reclinable' && a.fila < ultimaFila,
+        ),
+        ...encontrados.filter((a) => a.tipo === 'reclinable'),
+        ...encontrados.filter(
+          (a) => a.tipo !== 'reclinable' && a.fila === ultimaFila,
+        ),
+      ]
+    : encontrados;
+
+  return ordenados.map((asiento, indice) => ({
+    numero: indice + 1,
+    ...asiento,
+  }));
 }
