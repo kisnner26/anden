@@ -183,4 +183,13 @@ describe('la Yutong V6 de 19 pasajeros', () => {
     expect(porNumero(19)?.tipo).toBe('ventana');
     expect(porNumero(17)?.tipo).toBe('pasillo');
   });
+
+  it('los dos asientos sueltos de la derecha son el 7 y el 10, junto a las filas 2 y 3', () => {
+    expect(
+      [porNumero(7), porNumero(10)].map((a) => [a?.fila, a?.columna]),
+    ).toEqual([
+      [2, 3],
+      [3, 3],
+    ]);
+  });
 });
