@@ -56,7 +56,7 @@ describe('armarDetalle', () => {
   it('trae la unidad con su placa, su cooperativa y sus plazas', () => {
     expect(detalle?.unidad.placa).toBe('M 222-114');
     expect(detalle?.unidad.cooperativa).toBe('Cooperativa de muestra');
-    expect(detalle?.unidad.plazas).toBe(26);
+    expect(detalle?.unidad.plazas).toBe(19);
   });
 
   it('trae el chofer que maneja ese viaje', () => {

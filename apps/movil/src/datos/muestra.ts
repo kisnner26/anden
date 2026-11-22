@@ -129,8 +129,8 @@ export const CONFIGURACION_POR_SERVICIO: Record<
   TipoServicio,
   ConfiguracionBus
 > = {
-  expreso: 'bus45',
-  ordinario: 'coaster26',
+  expreso: 'yutong19',
+  ordinario: 'yutong19',
 };
 
 const NOMBRES_CHOFER = [
@@ -400,15 +400,13 @@ export function crearMuestra(ahora: Date): DatosMuestra {
   }
 
   const vence = new Date(ahora.getTime() + 8 * 60_000).toISOString();
-  const vendidos = [2, 3, 5, 10, 11, 14, 19, 22, 23].map<Ocupacion>(
-    (asiento) => ({
-      asiento,
-      boletoId: `bol_${asiento}`,
-      duenoId: 'usu_otro',
-      estado: 'vendido',
-      viajeId: VIAJE_BOACO,
-    }),
-  );
+  const vendidos = [2, 3, 5, 10, 11, 14, 19].map<Ocupacion>((asiento) => ({
+    asiento,
+    boletoId: `bol_${asiento}`,
+    duenoId: 'usu_otro',
+    estado: 'vendido',
+    viajeId: VIAJE_BOACO,
+  }));
   const apartados = [6, 15].map<Ocupacion>((asiento) => ({
     asiento,
     duenoId: 'usu_otro',

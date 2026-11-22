@@ -42,9 +42,9 @@ describe('armarSalidas', () => {
     expect(sinTarifas.every((salida) => salida.tarifa === null)).toBe(true);
   });
 
-  it('cuenta los asientos libres de la coaster de Boaco', () => {
+  it('cuenta los asientos libres de la Yutong de Boaco', () => {
     const boaco = salidas.find((salida) => salida.viajeId === VIAJE_BOACO);
-    expect(boaco?.asientosLibres).toBe(26 - 9 - 2);
+    expect(boaco?.asientosLibres).toBe(19 - 7 - 2);
   });
 
   it('mantiene la venta abierta veinte minutos antes de salir', () => {

@@ -81,7 +81,7 @@ describe('DetalleViaje', () => {
     const pantalla = await dibujar();
     expect(pantalla.getByLabelText('Placa M 222-114')).toBeTruthy();
     expect(
-      pantalla.getByText(/Cooperativa de muestra · 26 plazas/),
+      pantalla.getByText(/Cooperativa de muestra · 19 plazas/),
     ).toBeTruthy();
   });
 

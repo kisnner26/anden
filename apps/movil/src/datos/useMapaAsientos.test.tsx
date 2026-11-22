@@ -8,9 +8,9 @@ import { reiniciarMuestra } from './useSalidas';
 afterEach(() => reiniciarMuestra());
 
 describe('useMapaAsientos', () => {
-  it('arma el plano de la coaster de Boaco con 26 asientos', async () => {
+  it('arma el plano de la Yutong de Boaco con 19 asientos', async () => {
     const { result } = await renderHook(() => useMapaAsientos(VIAJE_BOACO));
-    expect(result.current?.asientos).toHaveLength(26);
+    expect(result.current?.asientos).toHaveLength(19);
   });
 
   it('marca vendidos y apartados según las ocupaciones', async () => {
@@ -34,6 +34,6 @@ describe('useMapaAsientos', () => {
 
   it('informa la configuración del bus del viaje', async () => {
     const { result } = await renderHook(() => useMapaAsientos(VIAJE_BOACO));
-    expect(result.current?.configuracion).toBe('coaster26');
+    expect(result.current?.configuracion).toBe('yutong19');
   });
 });
