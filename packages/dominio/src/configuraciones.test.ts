@@ -164,4 +164,20 @@ describe('la Yutong V6 de 19 pasajeros', () => {
       .map((a) => a.numero);
     expect(preferenciales).toEqual([1, 2, 3, 4]);
   });
+
+  it('los asientos plegables son el 7, el 10 y el 14', () => {
+    expect([7, 10, 14].map((n) => porNumero(n)?.tipo)).toEqual([
+      'plegable',
+      'plegable',
+      'plegable',
+    ]);
+  });
+
+  it('las ventanas son los extremos de las filas y de la banca de atrás', () => {
+    expect(porNumero(5)?.tipo).toBe('ventana');
+    expect(porNumero(11)?.tipo).toBe('ventana');
+    expect(porNumero(16)?.tipo).toBe('ventana');
+    expect(porNumero(19)?.tipo).toBe('ventana');
+    expect(porNumero(17)?.tipo).toBe('pasillo');
+  });
 });
