@@ -109,4 +109,9 @@ describe('la Yutong V6 de 19 pasajeros', () => {
       1,
     );
   });
+
+  it('adelante hay dos copilotos junto al volante, que son los asientos 1 y 2', () => {
+    expect(enFila(0).map((a) => a.numero)).toEqual([1, 2]);
+    expect(PLANOS.yutong19[0]?.[0]).toBe('volante');
+  });
 });
