@@ -46,16 +46,16 @@ describe('avance en el corredor', () => {
 });
 
 describe('ocupación', () => {
-  it('usa 26 asientos en el ordinario y 45 en el expreso', () => {
-    expect(capacidadDe('ordinario')).toBe(26);
-    expect(capacidadDe('expreso')).toBe(45);
-    expect(ocupacion(13, 'ordinario')).toMatchObject({
-      fraccion: 0.5,
-      texto: '13/26',
+  it('usa 19 asientos de pasajero en el ordinario y en el expreso', () => {
+    expect(capacidadDe('ordinario')).toBe(19);
+    expect(capacidadDe('expreso')).toBe(19);
+    expect(ocupacion(19, 'ordinario')).toMatchObject({
+      fraccion: 1,
+      texto: '19/19',
     });
   });
 
   it('nunca pasa de lleno', () => {
-    expect(ocupacion(60, 'expreso').fraccion).toBe(1);
+    expect(ocupacion(30, 'expreso').fraccion).toBe(1);
   });
 });

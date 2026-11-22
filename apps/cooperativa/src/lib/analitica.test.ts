@@ -67,7 +67,7 @@ describe('resumir', () => {
       viajesActivos: 1,
       viajesCerrados: 2,
     });
-    expect(r.ocupacionMedia).toBeCloseTo(2 / 26);
+    expect(r.ocupacionMedia).toBeCloseTo(2 / 19);
   });
 });
 

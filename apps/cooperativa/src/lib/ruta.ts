@@ -34,9 +34,10 @@ export function nombreRuta(rutaId: string): string {
     : rutaId;
 }
 
-/** los asientos de cada servicio: coaster de 26 para el ordinario y bus de 45 para el expreso */
+/** los asientos de pasajero de cada servicio: los dos usan la Yutong V6 de los interlocales, con 19 */
 export function capacidadDe(servicio: string): number {
-  return servicio === 'expreso' ? 45 : 26;
+  void servicio;
+  return 19;
 }
 
 /** el corredor al que pertenece una ruta: siempre sale o llega a Managua */
@@ -76,7 +77,7 @@ export function puntoEnDibujo(ciudad: 'boaco' | 'juigalpa', fraccion: number) {
   return { x: a.x + (b.x - a.x) * fraccion, y: a.y + (b.y - a.y) * fraccion };
 }
 
-/** el texto «26/26» o «12/45» de cuánto se llenó un viaje */
+/** el texto «19/19» o «12/19» de cuánto se llenó un viaje */
 export function ocupacion(
   vendidos: number,
   servicio: string,
