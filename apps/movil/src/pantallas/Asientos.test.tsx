@@ -54,6 +54,17 @@ describe('Asientos', () => {
     expect(pantalla.getByText(/1 asiento · 8 · faltan 2/)).toBeTruthy();
   });
 
+  it('explica que los asientos con borde punteado son plegables', async () => {
+    const pantalla = await renderPantalla(
+      <Asientos
+        alSeguir={() => undefined}
+        alVolver={() => undefined}
+        viajeId={VIAJE_BOACO}
+      />,
+    );
+    expect(await pantalla.findByTestId('aviso-plegables')).toBeTruthy();
+  });
+
   it('suma la tarifa de muestra por cada asiento elegido', async () => {
     const pantalla = await renderPantalla(
       <Asientos
