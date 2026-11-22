@@ -1070,6 +1070,8 @@ export const textos = {
     derecha: 'derecho',
     izquierda: 'izquierdo',
     juntoAlGrupo: 'junto a tu grupo',
+    plegablesNota:
+      'Los asientos con borde punteado son plegables: se abren hacia el pasillo.',
     ladoDelSol:
       'En este viaje el sol pega por el lado {lado}. El lado {fresco} va más fresco. Los asientos con sol llevan una marca.',
     tituloInicio: 'Elegí tu',

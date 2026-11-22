@@ -21,6 +21,7 @@ import { asientosJuntos } from '@/datos/grupo';
 import { rellenar } from '@/textos/rellenar';
 import { asientosDelLado, ladoDelSolEnViaje } from '@/datos/solEnViaje';
 import { useGrupo } from '@/datos/useGrupo';
+import { PLANOS } from '@anden/dominio';
 import { t } from '@/textos/t';
 
 export interface PropiedadesAsientos {
@@ -284,6 +285,19 @@ export function Asientos({
                   ? t('asientos.izquierda')
                   : t('asientos.derecha'),
             })}
+          </Text>
+        ) : null}
+
+        {PLANOS[mapa.configuracion].flat().includes('plegable') ? (
+          <Text
+            style={[
+              tipografia.pequeno,
+              estilos.aviso,
+              { color: colores.tintaSuave },
+            ]}
+            testID="aviso-plegables"
+          >
+            {t('asientos.plegablesNota')}
           </Text>
         ) : null}
 
