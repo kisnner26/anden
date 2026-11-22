@@ -128,4 +128,12 @@ describe('la Yutong V6 de 19 pasajeros', () => {
     expect(plegables.every((a) => a.columna === 2)).toBe(true);
     expect(enFila(1).some((a) => a.tipo === 'plegable')).toBe(false);
   });
+
+  it('a la derecha hay solo dos asientos, uno detrás del otro', () => {
+    const derecha = asientos.filter(
+      (a) => a.columna === 3 && a.fila >= 1 && a.fila <= 4,
+    );
+    expect(derecha).toHaveLength(2);
+    expect(derecha[1]!.fila - derecha[0]!.fila).toBe(1);
+  });
 });
