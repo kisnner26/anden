@@ -196,4 +196,14 @@ describe('la Yutong V6 de 19 pasajeros', () => {
   it('la fila 4 no tiene asiento suelto a la derecha', () => {
     expect(enFila(4).some((a) => a.columna === 3)).toBe(false);
   });
+
+  it('los reclinables 13, 14 y 15 van en las filas 2, 3 y 4, junto al pasillo', () => {
+    expect(
+      [13, 14, 15].map((n) => [porNumero(n)?.fila, porNumero(n)?.columna]),
+    ).toEqual([
+      [2, 2],
+      [3, 2],
+      [4, 2],
+    ]);
+  });
 });
