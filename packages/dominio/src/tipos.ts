@@ -3,7 +3,12 @@
 export const TIPOS_SERVICIO = ['ordinario', 'expreso'] as const;
 export type TipoServicio = (typeof TIPOS_SERVICIO)[number];
 
-export const CONFIGURACIONES_BUS = ['micro15', 'coaster26', 'bus45'] as const;
+export const CONFIGURACIONES_BUS = [
+  'micro15',
+  'coaster26',
+  'bus45',
+  'yutong19',
+] as const;
 export type ConfiguracionBus = (typeof CONFIGURACIONES_BUS)[number];
 
 export const COMODIDADES = [

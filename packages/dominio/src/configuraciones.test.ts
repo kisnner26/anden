@@ -8,6 +8,7 @@ const TOTAL: Record<ConfiguracionBus, number> = {
   micro15: 15,
   coaster26: 26,
   bus45: 45,
+  yutong19: 19,
 };
 
 describe.each(CONFIGURACIONES_BUS)('configuración %s', (configuracion) => {
@@ -32,7 +33,7 @@ describe.each(CONFIGURACIONES_BUS)('configuración %s', (configuracion) => {
   it('pone cada asiento sobre una casilla de asiento, sin repetir posición', () => {
     const vistos = new Set<string>();
     for (const { fila, columna } of asientos) {
-      expect(plano[fila]?.[columna]).toBe('asiento');
+      expect(['asiento', 'plegable']).toContain(plano[fila]?.[columna]);
       vistos.add(`${fila}:${columna}`);
     }
     expect(vistos.size).toBe(asientos.length);
@@ -68,7 +69,9 @@ describe.each(CONFIGURACIONES_BUS)('configuración %s', (configuracion) => {
   it('marca ventana en los bordes y pasillo en el resto', () => {
     const ultima = (plano[0]?.length ?? 1) - 1;
     for (const asiento of asientos) {
-      if (asiento.tipo === 'preferencial') continue;
+      if (asiento.tipo === 'preferencial' || asiento.tipo === 'plegable') {
+        continue;
+      }
       const enBorde = asiento.columna === 0 || asiento.columna === ultima;
       expect(asiento.tipo).toBe(enBorde ? 'ventana' : 'pasillo');
     }
