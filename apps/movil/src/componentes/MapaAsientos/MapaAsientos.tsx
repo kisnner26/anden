@@ -163,7 +163,9 @@ function etiquetaDe(asiento: Asiento, estado: EstadoAsiento, elegido: boolean) {
       ? 'ventana'
       : asiento.tipo === 'pasillo'
         ? 'pasillo'
-        : 'preferencial';
+        : asiento.tipo === 'plegable'
+          ? 'plegable'
+          : 'preferencial';
   const situacion = elegido
     ? t('asientos.tuyo').toLowerCase()
     : estado === 'libre'
@@ -288,7 +290,7 @@ export function MapaAsientos({
                   </View>
                 );
               }
-              if (celda !== 'asiento' || !asiento) {
+              if ((celda !== 'asiento' && celda !== 'plegable') || !asiento) {
                 return <View key={clave} style={[estilos.celda, medida]} />;
               }
 
@@ -360,6 +362,11 @@ export function MapaAsientos({
                         estiloContenido={[
                           estilos.asiento,
                           medida,
+                          asiento.tipo === 'plegable' && {
+                            borderColor: colores.tintaSuave,
+                            borderStyle: 'dashed',
+                            borderWidth: 1.5,
+                          },
                           sugerido && {
                             borderColor: colores.ambar,
                             borderRadius: radios.asiento,
