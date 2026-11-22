@@ -48,7 +48,7 @@ export function PlanoDeOcupacion({
         <View key={indice} style={estilos.fila}>
           {fila.map((celda, columna) => {
             const clave = `${indice}:${columna}`;
-            if (celda !== 'asiento' && celda !== 'plegable') {
+            if (celda !== 'asiento' && celda !== 'reclinable') {
               return (
                 <View
                   key={clave}

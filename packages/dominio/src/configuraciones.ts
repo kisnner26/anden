@@ -2,20 +2,20 @@ import type { Asiento, ConfiguracionBus, TipoAsiento } from './tipos';
 
 /** una casilla del plano del bus visto desde arriba */
 export type Celda =
-  'asiento' | 'pasillo' | 'plegable' | 'puerta' | 'volante' | 'vacio';
+  'asiento' | 'pasillo' | 'reclinable' | 'puerta' | 'volante' | 'vacio';
 
 export type Plano = readonly (readonly Celda[])[];
 
 const CODIGOS: Record<string, Celda> = {
   A: 'asiento',
   '.': 'pasillo',
-  J: 'plegable',
+  J: 'reclinable',
   P: 'puerta',
   V: 'volante',
   _: 'vacio',
 };
 
-/** convierte filas de texto (A asiento, J asiento plegable, . pasillo, P puerta, V volante, _ vacío) en un plano */
+/** convierte filas de texto (A asiento, J asiento reclinable, . pasillo, P puerta, V volante, _ vacío) en un plano */
 function plano(filas: string[]): Plano {
   return filas.map((fila) =>
     [...fila].map((codigo) => {
@@ -40,7 +40,7 @@ export const PLANOS: Record<ConfiguracionBus, Plano> = {
   ]),
   /**
    * la Yutong V6 de los interlocales, 19 pasajeros y el chofer: adelante el volante y dos copilotos; luego cuatro filas con
-   * dos asientos a la izquierda, un asiento plegable hacia el pasillo en las filas 2, 3 y 4, dos asientos sueltos a la
+   * dos asientos a la izquierda, un asiento reclinable hacia el pasillo en las filas 2, 3 y 4, dos asientos sueltos a la
    * derecha (uno detrás del otro, tras la puerta) y al fondo una banca de cuatro
    */
   yutong19: plano(['VAA_', 'AA.P', 'AAJP', 'AAJA', 'AAJA', 'AAAA']),
@@ -65,7 +65,7 @@ const FILAS_PREFERENCIALES = 2;
 
 /**
  * asientos de la configuración numerados desde 1, de arriba abajo y de izquierda a derecha.
- * preferencial: las primeras filas con asientos; plegable: los asientos que se abren hacia el pasillo; ventana: las
+ * preferencial: las primeras filas con asientos; reclinable: los asientos que se abren hacia el pasillo; ventana: las
  * columnas de los bordes; el resto, pasillo.
  */
 export function asientosDe(configuracion: ConfiguracionBus): Asiento[] {
@@ -76,15 +76,15 @@ export function asientosDe(configuracion: ConfiguracionBus): Asiento[] {
 
   filas.forEach((celdas, fila) => {
     const enFila = celdas.some(
-      (celda) => celda === 'asiento' || celda === 'plegable',
+      (celda) => celda === 'asiento' || celda === 'reclinable',
     );
     if (enFila) filasConAsientos += 1;
 
     celdas.forEach((celda, columna) => {
-      if (celda !== 'asiento' && celda !== 'plegable') return;
+      if (celda !== 'asiento' && celda !== 'reclinable') return;
       let tipo: TipoAsiento = 'pasillo';
       if (filasConAsientos <= FILAS_PREFERENCIALES) tipo = 'preferencial';
-      else if (celda === 'plegable') tipo = 'plegable';
+      else if (celda === 'reclinable') tipo = 'reclinable';
       else if (columna === 0 || columna === ultimaColumna) tipo = 'ventana';
       asientos.push({ numero: asientos.length + 1, fila, columna, tipo });
     });

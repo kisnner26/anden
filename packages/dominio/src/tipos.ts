@@ -32,7 +32,7 @@ export type EstadoViaje = (typeof ESTADOS_VIAJE)[number];
 export const TIPOS_ASIENTO = [
   'ventana',
   'pasillo',
-  'plegable',
+  'reclinable',
   'preferencial',
 ] as const;
 export type TipoAsiento = (typeof TIPOS_ASIENTO)[number];

@@ -47,7 +47,7 @@ describe('PlanoDeOcupacion', () => {
     expect(alAbrir).toHaveBeenCalledWith('bol_a');
   });
 
-  it('en la Yutong V6 dibuja los 19 asientos, también los plegables', async () => {
+  it('en la Yutong V6 dibuja los 19 asientos, también los reclinables', async () => {
     const p = await dibujar({ configuracion: 'yutong19', ocupantes: [] });
     expect(p.getAllByLabelText(/^Asiento \d+, libre$/)).toHaveLength(19);
   });

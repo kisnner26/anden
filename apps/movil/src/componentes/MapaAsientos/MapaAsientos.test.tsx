@@ -157,7 +157,7 @@ describe('MapaAsientos', () => {
     expect(pantalla.getAllByLabelText(/^Asiento \d+,/)).toHaveLength(19);
   });
 
-  it('anuncia como plegables los asientos 7, 10 y 14 de la Yutong', async () => {
+  it('anuncia como reclinables los asientos 7, 10 y 14 de la Yutong', async () => {
     const pantalla = await render(
       <MapaAsientos
         alElegir={() => undefined}
@@ -168,12 +168,12 @@ describe('MapaAsientos', () => {
     );
     for (const n of [7, 10, 14]) {
       expect(
-        pantalla.getByLabelText(`Asiento ${n}, plegable, libre`),
+        pantalla.getByLabelText(`Asiento ${n}, reclinable, libre`),
       ).toBeTruthy();
     }
   });
 
-  it('un asiento plegable libre se puede elegir', async () => {
+  it('un asiento reclinable libre se puede elegir', async () => {
     const alElegir = jest.fn();
     const pantalla = await render(
       <MapaAsientos
@@ -184,7 +184,7 @@ describe('MapaAsientos', () => {
       />,
     );
     await fireEvent.press(
-      pantalla.getByLabelText('Asiento 10, plegable, libre'),
+      pantalla.getByLabelText('Asiento 10, reclinable, libre'),
     );
     expect(alElegir).toHaveBeenCalledWith(10);
   });

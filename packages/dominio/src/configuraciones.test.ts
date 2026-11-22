@@ -33,7 +33,7 @@ describe.each(CONFIGURACIONES_BUS)('configuración %s', (configuracion) => {
   it('pone cada asiento sobre una casilla de asiento, sin repetir posición', () => {
     const vistos = new Set<string>();
     for (const { fila, columna } of asientos) {
-      expect(['asiento', 'plegable']).toContain(plano[fila]?.[columna]);
+      expect(['asiento', 'reclinable']).toContain(plano[fila]?.[columna]);
       vistos.add(`${fila}:${columna}`);
     }
     expect(vistos.size).toBe(asientos.length);
@@ -69,7 +69,7 @@ describe.each(CONFIGURACIONES_BUS)('configuración %s', (configuracion) => {
   it('marca ventana en los bordes y pasillo en el resto', () => {
     const ultima = (plano[0]?.length ?? 1) - 1;
     for (const asiento of asientos) {
-      if (asiento.tipo === 'preferencial' || asiento.tipo === 'plegable') {
+      if (asiento.tipo === 'preferencial' || asiento.tipo === 'reclinable') {
         continue;
       }
       const enBorde = asiento.columna === 0 || asiento.columna === ultima;
@@ -122,11 +122,11 @@ describe('la Yutong V6 de 19 pasajeros', () => {
     }
   });
 
-  it('las filas 2, 3 y 4 tienen un asiento plegable hacia el pasillo y la primera no', () => {
-    const plegables = asientos.filter((a) => a.tipo === 'plegable');
-    expect(plegables.map((a) => a.fila)).toEqual([2, 3, 4]);
-    expect(plegables.every((a) => a.columna === 2)).toBe(true);
-    expect(enFila(1).some((a) => a.tipo === 'plegable')).toBe(false);
+  it('las filas 2, 3 y 4 tienen un asiento reclinable hacia el pasillo y la primera no', () => {
+    const reclinables = asientos.filter((a) => a.tipo === 'reclinable');
+    expect(reclinables.map((a) => a.fila)).toEqual([2, 3, 4]);
+    expect(reclinables.every((a) => a.columna === 2)).toBe(true);
+    expect(enFila(1).some((a) => a.tipo === 'reclinable')).toBe(false);
   });
 
   it('a la derecha hay solo dos asientos, uno detrás del otro', () => {
@@ -165,11 +165,11 @@ describe('la Yutong V6 de 19 pasajeros', () => {
     expect(preferenciales).toEqual([1, 2, 3, 4]);
   });
 
-  it('los asientos plegables son el 7, el 10 y el 14', () => {
+  it('los asientos reclinables son el 7, el 10 y el 14', () => {
     expect([7, 10, 14].map((n) => porNumero(n)?.tipo)).toEqual([
-      'plegable',
-      'plegable',
-      'plegable',
+      'reclinable',
+      'reclinable',
+      'reclinable',
     ]);
   });
 

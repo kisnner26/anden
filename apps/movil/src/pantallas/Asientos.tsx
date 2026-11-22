@@ -288,16 +288,16 @@ export function Asientos({
           </Text>
         ) : null}
 
-        {PLANOS[mapa.configuracion].flat().includes('plegable') ? (
+        {PLANOS[mapa.configuracion].flat().includes('reclinable') ? (
           <Text
             style={[
               tipografia.pequeno,
               estilos.aviso,
               { color: colores.tintaSuave },
             ]}
-            testID="aviso-plegables"
+            testID="aviso-reclinables"
           >
-            {t('asientos.plegablesNota')}
+            {t('asientos.reclinablesNota')}
           </Text>
         ) : null}
 
