@@ -230,14 +230,16 @@ describe('reserva con Plus', () => {
   });
 
   it('una salida lejana solo la reserva quien tiene Plus', () => {
-    const datos = crearMuestra(AHORA);
-    const lejano = datos.viajes.find(
-      (viaje) =>
-        new Date(viaje.salida).getTime() - AHORA.getTime() > 6 * 86_400_000,
-    );
-    if (!lejano) throw new Error('la muestra debe tener un viaje lejano');
+    const muestra = crearMuestra(AHORA);
+    const salida = new Date(AHORA.getTime() + 6 * 86_400_000).toISOString();
+    const datos = {
+      ...muestra,
+      viajes: muestra.viajes.map((viaje) =>
+        viaje.id === VIAJE_BOACO ? { ...viaje, salida } : viaje,
+      ),
+    };
     const intento = (plus: boolean) =>
-      crearReserva(datos, lejano.id, pasajeros, AHORA, generador(), {
+      crearReserva(datos, VIAJE_BOACO, pasajeros, AHORA, generador(), {
         plus,
         unidad: null,
       });
