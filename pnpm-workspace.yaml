@@ -4,6 +4,7 @@ packages:
 
 allowBuilds:
   '@parcel/watcher': false
+  'esbuild@0.28.2': true
 
 minimumReleaseAgeExclude:
   - expo-audio@58.0.12
