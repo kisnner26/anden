@@ -5,6 +5,7 @@ import { Keyboard } from 'react-native';
 
 import { ProveedorSesion } from '@/datos/ProveedorSesion';
 import { renderPantalla } from '@/pruebas/render';
+import { crearSesionLocal, type ServicioSesion } from '@/servicios/sesion';
 
 import { Ingresar } from './Ingresar';
 
@@ -15,9 +16,10 @@ beforeEach(async () => {
 function dibujar(
   alIngresar: (rol: string) => void = () => undefined,
   extras: Partial<Parameters<typeof Ingresar>[0]> = {},
+  servicio?: ServicioSesion,
 ) {
   return renderPantalla(
-    <ProveedorSesion>
+    <ProveedorSesion servicio={servicio}>
       <Ingresar alIngresar={alIngresar} {...extras} />
     </ProveedorSesion>,
   );
@@ -109,4 +111,48 @@ describe('Ingresar', () => {
     expect(cerrar).toHaveBeenCalledTimes(1);
     cerrar.mockRestore();
   });
+});
+
+it('pide el código por sms y entra con el rol de la cuenta verificada', async () => {
+  const alIngresar = jest.fn();
+  const enviar = jest
+    .fn<NonNullable<ServicioSesion['sms']>['enviar']>()
+    .mockResolvedValue({ ok: true, valor: undefined });
+  const verificar = jest
+    .fn<NonNullable<ServicioSesion['sms']>['verificar']>()
+    .mockResolvedValue({
+      ok: true,
+      valor: { nombre: 'Luis', rol: 'conductor' },
+    });
+  const pantalla = await dibujar(
+    alIngresar,
+    {},
+    {
+      ...crearSesionLocal([]),
+      sms: { enviar, verificar },
+    },
+  );
+
+  await fireEvent.changeText(
+    pantalla.getByLabelText('Número de teléfono'),
+    '88881234',
+  );
+  await fireEvent.press(
+    pantalla.getByRole('button', { name: 'Enviar código por SMS' }),
+  );
+  expect(enviar).toHaveBeenCalledWith('88881234');
+  expect(
+    await pantalla.findByText('Enviamos un código a 88881234.'),
+  ).toBeTruthy();
+  expect(alIngresar).not.toHaveBeenCalled();
+
+  await fireEvent.changeText(
+    pantalla.getByLabelText('Código de 6 dígitos'),
+    '012345',
+  );
+  await fireEvent.press(
+    pantalla.getByRole('button', { name: 'Verificar código' }),
+  );
+  await waitFor(() => expect(alIngresar).toHaveBeenCalledWith('conductor'));
+  expect(verificar).toHaveBeenCalledWith('88881234', '012345');
 });

@@ -1714,6 +1714,20 @@ export const textos = {
     entrar: 'Ingresar',
     error: 'Los datos no son correctos.',
     crear: 'Crear cuenta',
+    sms: {
+      telefono: 'Número de teléfono',
+      enviar: 'Enviar código por SMS',
+      enviado: 'Enviamos un código a {telefono}.',
+      codigo: 'Código de 6 dígitos',
+      verificar: 'Verificar código',
+      otroCodigo: 'Cambiar número o pedir otro código',
+      usarClave: 'Entrar con contraseña',
+      usarSms: 'Entrar con SMS',
+      errorTelefono: 'Escribí un número nicaragüense válido.',
+      errorEnvio:
+        'No pudimos enviar el código. Revisá el número o intentá más tarde.',
+      errorCodigo: 'No pudimos verificar el código. Revisalo o pedí otro.',
+    },
   },
   seguimiento: {
     enVivo: 'En vivo',
