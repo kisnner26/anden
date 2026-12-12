@@ -84,6 +84,7 @@ export function ProveedorSesion({
     establecerSesion(null);
   }, [servicio]);
 
+  const accesoSms = servicio.sms;
   const valor = useMemo<ValorSesion>(
     () => ({
       cargando,
@@ -92,8 +93,16 @@ export function ProveedorSesion({
       registrar,
       rol: rolDe(sesion),
       sesion,
+      sms: accesoSms && {
+        enviar: accesoSms.enviar,
+        async verificar(telefono, codigo) {
+          const resultado = await accesoSms.verificar(telefono, codigo);
+          if (resultado.ok) establecerSesion(resultado.valor);
+          return resultado;
+        },
+      },
     }),
-    [cargando, cerrar, iniciar, registrar, sesion],
+    [accesoSms, cargando, cerrar, iniciar, registrar, sesion],
   );
 
   return (

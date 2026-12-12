@@ -2,6 +2,7 @@ import type { Resultado } from '@anden/dominio';
 import { createContext, useContext } from 'react';
 
 import type {
+  AccesoSms,
   DatosRegistro,
   ErrorRegistro,
   ErrorSesion,
@@ -21,6 +22,7 @@ export interface ValorSesion {
   ) => Promise<Resultado<Sesion, ErrorRegistro>>;
   rol: Rol;
   sesion: Sesion | null;
+  sms?: AccesoSms;
 }
 
 export const ContextoSesion = createContext<ValorSesion>({
