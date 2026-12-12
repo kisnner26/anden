@@ -45,6 +45,32 @@ async function leerPerfil(
 /** cuentas en Supabase Auth; el rol sale de la tabla `perfiles`, nunca de lo que la persona elige */
 export function crearSesionSupabase(cliente: SupabaseClient): ServicioSesion {
   return {
+    sms: {
+      async enviar(telefono) {
+        const numero = telefonoClave(telefono);
+        if (!numero) return error('telefono');
+        const { error: falla } = await cliente.auth.signInWithOtp({
+          phone: `+505${numero}`,
+          options: { channel: 'sms', shouldCreateUser: false },
+        });
+        return falla ? error('envio') : ok(undefined);
+      },
+      async verificar(telefono, codigo) {
+        const numero = telefonoClave(telefono);
+        const token = codigo.trim();
+        if (!numero || !/^\d{6}$/.test(token)) return error('codigo');
+        const { data, error: falla } = await cliente.auth.verifyOtp({
+          phone: `+505${numero}`,
+          token,
+          type: 'sms',
+        });
+        if (falla || !data.session || !data.user) return error('codigo');
+        const sesion = await leerPerfil(cliente, data.user.id);
+        if (sesion) return ok(sesion);
+        await cliente.auth.signOut();
+        return error('codigo');
+      },
+    },
     async actual() {
       const { data } = await cliente.auth.getSession();
       const usuario = data.session?.user;

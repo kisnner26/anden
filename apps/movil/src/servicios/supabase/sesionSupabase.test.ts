@@ -15,6 +15,27 @@ function clienteFalso(opciones: {
   sesionAlRegistrar?: boolean;
   usuario?: { id: string } | null;
 }) {
+  const enviarSms = jest
+    .fn<
+      (
+        datos: Parameters<SupabaseClient['auth']['signInWithOtp']>[0],
+      ) => Promise<{ error: null }>
+    >()
+    .mockResolvedValue({ error: null });
+  const verificarSms = jest
+    .fn<
+      (datos: Parameters<SupabaseClient['auth']['verifyOtp']>[0]) => Promise<{
+        data: { session: object | null; user: { id: string } | null };
+        error: null;
+      }>
+    >()
+    .mockResolvedValue({
+      data: {
+        session: opciones.usuario ? {} : null,
+        user: opciones.usuario ?? null,
+      },
+      error: null,
+    });
   const cerrar = jest.fn(async () => ({ error: null }));
   const consulta = {
     eq: () => consulta,
@@ -30,7 +51,9 @@ function clienteFalso(opciones: {
         opciones.usuario
           ? { data: { user: opciones.usuario }, error: null }
           : { data: { user: null }, error: new Error('no') },
+      signInWithOtp: enviarSms,
       signOut: cerrar,
+      verifyOtp: verificarSms,
       signUp: async () =>
         opciones.sesionAlRegistrar === false
           ? { data: { session: null, user: { id: 'u1' } }, error: null }
@@ -48,7 +71,12 @@ function clienteFalso(opciones: {
       error: null,
     }),
   };
-  return { cerrar, cliente: cliente as unknown as SupabaseClient };
+  return {
+    cerrar,
+    cliente: cliente as unknown as SupabaseClient,
+    enviarSms,
+    verificarSms,
+  };
 }
 
 describe('configuración', () => {
@@ -175,5 +203,65 @@ describe('registro con Supabase', () => {
       error: 'confirmacion-pendiente',
       ok: false,
     });
+  });
+});
+
+describe('acceso por sms', () => {
+  it('envía al número normalizado sin crear una cuenta', async () => {
+    const { cliente, enviarSms } = clienteFalso({});
+    const sms = crearSesionSupabase(cliente).sms!;
+    expect(await sms.enviar('+505 8888-1234')).toEqual({
+      ok: true,
+      valor: undefined,
+    });
+    expect(enviarSms).toHaveBeenCalledWith({
+      phone: '+50588881234',
+      options: { channel: 'sms', shouldCreateUser: false },
+    });
+  });
+
+  it('omite solicitudes con número o código inválido', async () => {
+    const { cliente, enviarSms, verificarSms } = clienteFalso({});
+    const sms = crearSesionSupabase(cliente).sms!;
+    expect(await sms.enviar('1001')).toEqual({ ok: false, error: 'telefono' });
+    expect(await sms.verificar('88881234', '123')).toEqual({
+      ok: false,
+      error: 'codigo',
+    });
+    expect(enviarSms).not.toHaveBeenCalled();
+    expect(verificarSms).not.toHaveBeenCalled();
+  });
+
+  it('carga el perfil de la cuenta que verificó el código', async () => {
+    const { cliente, verificarSms } = clienteFalso({
+      perfil: {
+        chofer_id: 'cho_1',
+        nombre: 'Luis',
+        rol: 'conductor',
+        usuario: null,
+      },
+      usuario: { id: 'u1' },
+    });
+    const resultado = await crearSesionSupabase(cliente).sms!.verificar(
+      '88881234',
+      '012345',
+    );
+    expect(verificarSms).toHaveBeenCalledWith({
+      phone: '+50588881234',
+      token: '012345',
+      type: 'sms',
+    });
+    expect(resultado).toMatchObject({ ok: true, valor: { rol: 'conductor' } });
+  });
+
+  it('cierra la sesión si la cuenta verificada no tiene perfil', async () => {
+    const { cliente, cerrar } = clienteFalso({ usuario: { id: 'u1' } });
+    expect(
+      await crearSesionSupabase(cliente).sms!.verificar('88881234', '012345'),
+    ).toEqual({
+      ok: false,
+      error: 'codigo',
+    });
+    expect(cerrar).toHaveBeenCalledTimes(1);
   });
 });

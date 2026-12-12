@@ -37,7 +37,16 @@ export type ErrorRegistro =
  * lo que necesita la app de un sistema de cuentas; hoy lo cumple `crearSesionLocal` y más adelante
  * lo cumplirá Supabase Auth, con las mismas pruebas de contrato
  */
+export interface AccesoSms {
+  enviar(telefono: string): Promise<Resultado<void, 'telefono' | 'envio'>>;
+  verificar(
+    telefono: string,
+    codigo: string,
+  ): Promise<Resultado<Sesion, 'codigo'>>;
+}
+
 export interface ServicioSesion {
+  sms?: AccesoSms;
   actual(): Promise<Sesion | null>;
   cerrar(): Promise<void>;
   /** crea una cuenta de pasajero y la deja con la sesión iniciada */
