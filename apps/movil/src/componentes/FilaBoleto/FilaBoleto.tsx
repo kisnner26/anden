@@ -37,7 +37,7 @@ export function FilaBoleto({
 
   return (
     <Pressable
-      accessibilityLabel={`${resumen.destino}, ${cuando}, ${t('boletos.asientoCorto')} ${boleto.asiento}`}
+      accessibilityLabel={`${resumen.destino}, ${cuando}, ${etiquetaEstado}, ${t('boletos.asientoCorto')} ${boleto.asiento}`}
       accessibilityRole="button"
       onPress={() => alPresionar(boleto.id)}
     >
