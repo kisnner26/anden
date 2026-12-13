@@ -64,6 +64,7 @@ export function Boletos({
   const proximos = visibles
     .filter(({ resumen }) => new Date(resumen.salida) >= ahora)
     .sort(porSalida);
+  const vigentes = proximos.filter(({ boleto }) => boleto.estado === 'vigente');
   const pasados = visibles
     .filter(({ resumen }) => new Date(resumen.salida) < ahora)
     .sort((a, b) => porSalida(b, a));
@@ -216,11 +217,11 @@ export function Boletos({
               boletos={pasados}
             />
           )}
-          {!mostrandoHistorial && proximos.length > 0 && (
+          {!mostrandoHistorial && vigentes.length > 0 && (
             <Aparece indice={1}>
               <View style={estilos.ia}>
                 <ResumenIA
-                  contexto={`Boletos vigentes de esta persona:\n${proximos
+                  contexto={`Boletos vigentes de esta persona:\n${vigentes
                     .slice(0, 4)
                     .map(lineaDeBoleto)
                     .join('\n')}`}
