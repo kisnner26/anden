@@ -7,7 +7,7 @@ import { Chip } from '@/componentes/Chip';
 import { Icono } from '@/componentes/Icono';
 import { OrbeIA } from '@/componentes/OrbeIA';
 import { useIA } from '@/datos/useIA';
-import { espacios } from '@/tema/espacios';
+import { espacios, tamanosControl } from '@/tema/espacios';
 import { tipografia } from '@/tema/tipografia';
 import { useTema } from '@/tema/useTema';
 import { rellenar } from '@/textos/rellenar';
@@ -74,7 +74,7 @@ export function BarraPreguntaIA({
           accessibilityState={{ disabled: texto.trim() === '' }}
           disabled={texto.trim() === ''}
           onPress={() => enviar(texto)}
-          style={{ opacity: texto.trim() === '' ? 0.4 : 1 }}
+          style={[estilos.enviar, { opacity: texto.trim() === '' ? 0.4 : 1 }]}
         >
           <Icono
             color={colores.ambarTexto}
@@ -100,7 +100,13 @@ export function BarraPreguntaIA({
 
 const estilos = StyleSheet.create({
   contenedor: { gap: espacios.ocho },
-  entrada: { flex: 1, height: 52, paddingVertical: 0 },
+  entrada: { flex: 1, minHeight: 52, paddingVertical: 0 },
+  enviar: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: tamanosControl.toqueMinimo,
+    minWidth: tamanosControl.toqueMinimo,
+  },
   fila: {
     alignItems: 'center',
     flexDirection: 'row',
