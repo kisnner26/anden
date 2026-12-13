@@ -163,14 +163,15 @@ const estilos = StyleSheet.create({
     paddingVertical: espacios.doce,
   },
   fila: { marginTop: espacios.doce },
-  hora: { alignItems: 'flex-end', gap: 2, minWidth: 64 },
+  hora: { marginLeft: 'auto', alignItems: 'flex-end', gap: 2, minWidth: 64 },
   miniatura: { height: 72, width: 72 },
   // el Presionable mete su contenido en una vista que apila en columna: la fila se arma acá, explícita
   cuerpo: {
+    flexWrap: 'wrap',
     alignItems: 'center',
     flexDirection: 'row',
     gap: espacios.dieciseis,
   },
   principal: { flex: 1 },
-  texto: { flex: 1, gap: 2 },
+  texto: { flexBasis: 132, flexGrow: 1, flexShrink: 1, gap: espacios.cuatro },
 });
