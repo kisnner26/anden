@@ -20,7 +20,7 @@ import { espacios, radios } from '@/tema/espacios';
 import { tipografia } from '@/tema/tipografia';
 import { useTema } from '@/tema/useTema';
 import { t } from '@/textos/t';
-import { puntoCorto } from '@/datos/puntoEncuentro';
+import { etiquetaPunto, puntoCorto } from '@/datos/puntoEncuentro';
 
 export interface PropiedadesTarjetaBoleto {
   ahora: Date;
@@ -44,24 +44,37 @@ export function TarjetaBoleto({
   const salida = new Date(resumen.salida);
   const minutos = minutosHastaSalida(guardado, ahora);
   const reducido = useMovimientoReducido();
-  const progreso = pasado ? 0 : progresoHaciaSalida(minutos);
+  const activo = !pasado && boleto.estado === 'vigente';
+  const progreso = activo ? progresoHaciaSalida(minutos) : 0;
+  const estado =
+    boleto.estado === 'cancelado'
+      ? t('boleto.cancelado')
+      : boleto.estado === 'usado'
+        ? t('boleto.usado')
+        : pasado
+          ? t('boletos.viajeHecho')
+          : minutos <= 0
+            ? t('boletos.ahora')
+            : `${t('boletos.saleEn')} ${formatoDuracion(minutos)}`;
   const avance = useRef(new Animated.Value(reducido ? progreso : 0)).current;
 
   useEffect(() => {
-    if (reducido) {
+    if (reducido || !activo) {
       avance.setValue(progreso);
       return;
     }
-    Animated.timing(avance, {
+    const animacion = Animated.timing(avance, {
       duration: 900,
       toValue: progreso,
       useNativeDriver: true,
-    }).start();
-  }, [avance, progreso, reducido]);
+    });
+    animacion.start();
+    return () => animacion.stop();
+  }, [activo, avance, progreso, reducido]);
 
   return (
     <Presionable
-      accessibilityLabel={`${resumen.destino}, ${formatoFechaCorta(salida)}, ${formatoHoraCompleta(salida)}, ${t('boletos.asientoCorto')} ${boleto.asiento}`}
+      accessibilityLabel={`${resumen.destino}, ${formatoFechaCorta(salida)}, ${formatoHoraCompleta(salida)}, ${estado}, ${etiquetaPunto(resumen.puntoEncuentro)}, ${t('boletos.asientoCorto')} ${boleto.asiento}`}
       accessibilityRole="button"
       onPress={() => alPresionar(boleto.id)}
       style={{ width: ancho }}
@@ -84,11 +97,7 @@ export function TarjetaBoleto({
           <View style={estilos.sobreFoto}>
             <View style={estilos.textos}>
               <Text style={[tipografia.etiqueta, { color: colores.ambar }]}>
-                {pasado
-                  ? t('boletos.viajeHecho')
-                  : minutos <= 0
-                    ? t('boletos.ahora')
-                    : `${t('boletos.saleEn')} ${formatoDuracion(minutos)}`}
+                {estado}
               </Text>
               <Text
                 numberOfLines={1}
@@ -181,7 +190,7 @@ export function TarjetaBoleto({
             </View>
           ))}
         </View>
-        {!pasado && minutos <= 180 && (
+        {activo && minutos <= 180 && (
           <View
             style={[
               estilos.pista,
@@ -200,7 +209,7 @@ export function TarjetaBoleto({
             />
           </View>
         )}
-        {!pasado && <BarridoDeLuz radio={radios.bloqueNegro} retraso={500} />}
+        {activo && <BarridoDeLuz radio={radios.bloqueNegro} retraso={500} />}
       </LinearGradient>
     </Presionable>
   );
