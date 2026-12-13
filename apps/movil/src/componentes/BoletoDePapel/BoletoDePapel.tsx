@@ -52,7 +52,7 @@ export function BoletoDePapel({ guardado }: PropiedadesBoletoDePapel) {
 
   return (
     <View
-      accessibilityLabel={`${t('boletoDePapel.titulo')}: ${rotuloDelServicio(resumen.servicio)} ${trayectoImpreso(resumen.origen, resumen.destino)}, ${t('boletoDePapel.asiento')} ${boleto.asiento}, ${t('boletoDePapel.valor')} C$ ${boleto.precio}`}
+      accessibilityLabel={`${t('boletoDePapel.titulo')}: ${rotuloDelServicio(resumen.servicio)} ${trayectoImpreso(resumen.origen, resumen.destino)}, ${t('boletoDePapel.asiento')} ${boleto.asiento}, ${t('boletoDePapel.valor')} C$ ${boleto.precio}, ${t('boletoDePapel.sale')} ${formatoFechaCorta(salida)}, ${formatoHoraCompleta(salida)}, ${t('boletoDePapel.codigo')} ${boleto.codigo}`}
       accessible
       style={[
         estilos.papel,
@@ -206,13 +206,14 @@ const estilos = StyleSheet.create({
   centrado: { textAlign: 'center' },
   cierre: { fontStyle: 'italic', marginTop: espacios.cuatro },
   codigo: {
+    flexWrap: 'wrap',
     alignItems: 'center',
     flexDirection: 'row',
     gap: espacios.dieciseis,
     justifyContent: 'space-between',
     marginTop: espacios.dieciseis,
   },
-  codigoTexto: { flex: 1, gap: 2 },
+  codigoTexto: { flexGrow: 1, flexShrink: 1, gap: 2 },
   leyenda: { opacity: 0.85 },
   llamar: { marginTop: espacios.doce },
   mano: { transform: [{ rotate: '-4deg' }] },
@@ -235,6 +236,7 @@ const estilos = StyleSheet.create({
   },
   raya: { alignSelf: 'stretch', height: 2 },
   telefono: {
+    flexWrap: 'wrap',
     alignItems: 'center',
     flexDirection: 'row',
     gap: espacios.doce,
