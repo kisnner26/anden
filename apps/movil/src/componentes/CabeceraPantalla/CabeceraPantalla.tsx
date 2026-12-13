@@ -27,13 +27,10 @@ export function CabeceraPantalla({
       <Pressable
         accessibilityLabel={t('asientos.volver')}
         accessibilityRole="button"
+        style={estilos.volver}
         onPress={alVolver}
       >
-        <Bloque
-          estilo={estilos.volver}
-          estiloContenido={estilos.circulo}
-          radio="pildora"
-        >
+        <Bloque estiloContenido={estilos.circulo} radio="pildora">
           <Icono nombre="volver" tamano="grande" />
         </Bloque>
       </Pressable>
