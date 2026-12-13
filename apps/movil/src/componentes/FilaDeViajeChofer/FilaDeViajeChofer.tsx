@@ -94,12 +94,7 @@ export function FilaDeViajeChofer({
           )}
         </Loseta>
         <View style={estilos.texto}>
-          <Text
-            adjustsFontSizeToFit
-            minimumFontScale={0.8}
-            numberOfLines={1}
-            style={[tipografia.subtitulo, { color: colores.tinta }]}
-          >
+          <Text style={[tipografia.subtitulo, { color: colores.tinta }]}>
             {`${viaje.origen} → ${viaje.destino}`}
           </Text>
           <Text style={[tipografia.pequeno, { color: colores.tintaSuave }]}>
@@ -214,6 +209,7 @@ export function FilaDeViajeChofer({
               accessibilityLabel={t('nuevoViaje.retirar')}
               accessibilityRole="button"
               accessibilityState={{
+                busy: enviandoRetiro,
                 disabled: enviandoRetiro || (pideMotivo && motivo === null),
               }}
               disabled={enviandoRetiro || (pideMotivo && motivo === null)}
@@ -270,6 +266,7 @@ const estilos = StyleSheet.create({
     padding: espacios.dieciseis,
   },
   cuerpo: {
+    flexWrap: 'wrap',
     alignItems: 'center',
     flexDirection: 'row',
     gap: espacios.doce,
@@ -287,12 +284,12 @@ const estilos = StyleSheet.create({
   ficha: {
     borderRadius: 999,
     borderWidth: 1,
-    minHeight: 40,
+    minHeight: tamanosControl.toqueMinimo,
     justifyContent: 'center',
     paddingHorizontal: espacios.dieciseis,
   },
   fichas: { flexDirection: 'row', flexWrap: 'wrap', gap: espacios.ocho },
-  hora: { alignItems: 'flex-end' },
+  hora: { marginLeft: 'auto', alignItems: 'flex-end' },
   motivos: { gap: espacios.ocho },
   pregunta: { gap: espacios.cuatro },
   pie: {
@@ -301,5 +298,5 @@ const estilos = StyleSheet.create({
     justifyContent: 'center',
     minHeight: tamanosControl.toqueMinimo,
   },
-  texto: { flex: 1, gap: 2 },
+  texto: { flexBasis: 132, flexGrow: 1, flexShrink: 1, gap: espacios.cuatro },
 });
