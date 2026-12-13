@@ -6,6 +6,7 @@ import {
   TextInput,
   View,
   type KeyboardTypeOptions,
+  type TextInputProps,
 } from 'react-native';
 
 import { Bloque } from '@/componentes/Bloque';
@@ -23,6 +24,7 @@ const textoCampo = {
 
 export interface PropiedadesCampoTexto {
   alCambiar: (valor: string) => void;
+  autocompletar?: TextInputProps['autoComplete'];
   etiqueta: string;
   error?: string;
   marcador?: string;
@@ -35,6 +37,7 @@ export interface PropiedadesCampoTexto {
 /** campo de texto hundido con su rótulo arriba */
 export function CampoTexto({
   alCambiar,
+  autocompletar,
   etiqueta,
   error,
   marcador,
@@ -58,6 +61,7 @@ export function CampoTexto({
             aria-invalid={error !== undefined}
             keyboardAppearance={modo === 'oscuro' ? 'dark' : 'light'}
             keyboardType={teclado}
+            autoComplete={autocompletar}
             autoCapitalize={oculto ? 'none' : undefined}
             autoCorrect={oculto ? false : undefined}
             onChangeText={alCambiar}
