@@ -80,7 +80,13 @@ export function AvisoConexion() {
           ) : (
             <View style={[estilos.punto, { backgroundColor: colores.ambar }]} />
           )}
-          <Text style={[tipografia.pequeno, { color: colores.sobreNegro }]}>
+          <Text
+            style={[
+              tipografia.pequeno,
+              estilos.mensaje,
+              { color: colores.sobreNegro },
+            ]}
+          >
             {enLinea
               ? t('conexion.devuelta')
               : ultimaSincronizacion
@@ -98,12 +104,14 @@ export function AvisoConexion() {
 const estilos = StyleSheet.create({
   envoltura: {
     alignItems: 'center',
-    left: 0,
+    left: espacios.lateral,
     position: 'absolute',
-    right: 0,
+    right: espacios.lateral,
     zIndex: 50,
   },
+  mensaje: { flexShrink: 1, textAlign: 'center' },
   pildora: {
+    maxWidth: '100%',
     alignItems: 'center',
     borderRadius: radios.pildora,
     flexDirection: 'row',
