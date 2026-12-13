@@ -44,6 +44,30 @@ describe('TarjetaBoleto', () => {
     expect(p.queryByTestId('progreso-boleto')).toBeNull();
   });
 
+  it('un boleto cancelado conserva su estado antes y después de la salida', async () => {
+    for (const pasado of [false, true]) {
+      const guardado = boletoDePrueba(EN_MINUTOS(pasado ? -30 : 30));
+      const pantalla = await renderPantalla(
+        <TarjetaBoleto
+          ahora={AHORA}
+          alPresionar={jest.fn()}
+          ancho={320}
+          guardado={{
+            ...guardado,
+            boleto: { ...guardado.boleto, estado: 'cancelado' },
+          }}
+          pasado={pasado}
+        />,
+      );
+      expect(pantalla.getByText('Boleto cancelado')).toBeTruthy();
+      expect(
+        pantalla.getByRole('button', { name: /Boleto cancelado/ }),
+      ).toBeTruthy();
+      expect(pantalla.queryByTestId('progreso-boleto')).toBeNull();
+      await pantalla.unmount();
+    }
+  });
+
   it('al tocarla abre el boleto', async () => {
     const alPresionar = jest.fn();
     const p = await dibujar(EN_MINUTOS(90), false, alPresionar);
