@@ -47,7 +47,10 @@ export function BotonAccion({
       <Pressable
         accessibilityLabel={etiqueta}
         accessibilityRole="button"
-        accessibilityState={{ busy: cargando, disabled: deshabilitado }}
+        accessibilityState={{
+          busy: cargando,
+          disabled: deshabilitado || cargando,
+        }}
         disabled={deshabilitado || cargando}
         onPress={presionar}
         onPressIn={resorte.alApretar}
@@ -63,7 +66,13 @@ export function BotonAccion({
           start={{ x: 0, y: 0 }}
           style={estilos.degradado}
         >
-          <Text style={[tipografia.subtitulo, { color: colores.sobreAmbar }]}>
+          <Text
+            style={[
+              tipografia.subtitulo,
+              estilos.etiqueta,
+              { color: colores.sobreAmbar },
+            ]}
+          >
             {etiqueta}
           </Text>
           <LinearGradient
@@ -91,6 +100,7 @@ export function BotonAccion({
 }
 
 const estilos = StyleSheet.create({
+  etiqueta: { flexShrink: 1, paddingVertical: espacios.ocho },
   circulo: {
     alignItems: 'center',
     borderRadius: radios.pildora,
@@ -104,7 +114,7 @@ const estilos = StyleSheet.create({
     borderRadius: radios.pildora,
     flexDirection: 'row',
     gap: espacios.dieciseis,
-    height: 54,
+    minHeight: 54,
     justifyContent: 'space-between',
     minWidth: 156,
     paddingLeft: espacios.veinticuatro,

@@ -64,7 +64,10 @@ export function Boton({
     <Pressable
       accessibilityLabel={etiqueta}
       accessibilityRole="button"
-      accessibilityState={{ busy: cargando, disabled: deshabilitado }}
+      accessibilityState={{
+        busy: cargando,
+        disabled: deshabilitado || cargando,
+      }}
       disabled={cargando || deshabilitado}
       onPress={presionar}
       style={({ pressed }) => [
@@ -114,7 +117,9 @@ export function Boton({
           testID="boton-secundario-fondo"
         />
       )}
-      <Text style={[tipografia.subtitulo, { color: colorTexto }]}>
+      <Text
+        style={[tipografia.subtitulo, estilos.etiqueta, { color: colorTexto }]}
+      >
         {etiqueta}
       </Text>
       {!cargando && (variante === 'principal' || variante === 'pildora') && (
@@ -152,6 +157,7 @@ export function Boton({
 }
 
 const estilos = StyleSheet.create({
+  etiqueta: { flexShrink: 1, paddingVertical: espacios.ocho },
   barraCarga: {
     bottom: 0,
     height: espacios.cuatro,
@@ -165,7 +171,7 @@ const estilos = StyleSheet.create({
     borderWidth: 1,
     flexDirection: 'row',
     gap: espacios.doce,
-    height: tamanosControl.altoBoton,
+    minHeight: tamanosControl.altoBoton,
     justifyContent: 'center',
     overflow: 'hidden',
     paddingHorizontal: espacios.dieciseis,
