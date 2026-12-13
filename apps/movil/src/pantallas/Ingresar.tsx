@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   Keyboard,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -41,6 +42,7 @@ export function Ingresar({ alCrearCuenta, alIngresar }: PropiedadesIngresar) {
   const [usarClave, establecerUsarClave] = useState(false);
   const [telefono, establecerTelefono] = useState('');
   const [codigo, establecerCodigo] = useState('');
+  const [reenviado, establecerReenviado] = useState(false);
   const [destinoSms, establecerDestinoSms] = useState<string | null>(null);
   const [errorSms, establecerErrorSms] = useState<
     'telefono' | 'envio' | 'codigo' | null
@@ -63,20 +65,26 @@ export function Ingresar({ alCrearCuenta, alIngresar }: PropiedadesIngresar) {
     }
   }
 
-  async function continuarSms() {
+  async function continuarSms(accion: 'enviar' | 'verificar') {
     if (!sms || ingresando) return;
     establecerIngresando(true);
     establecerErrorSms(null);
     try {
-      if (destinoSms) {
+      if (accion === 'verificar' && destinoSms) {
         const resultado = await sms.verificar(destinoSms, codigo);
         if (resultado.ok) alIngresar(resultado.valor.rol);
         else establecerErrorSms(resultado.error);
       } else {
-        const resultado = await sms.enviar(telefono);
-        if (resultado.ok) establecerDestinoSms(telefono);
-        else establecerErrorSms(resultado.error);
+        const numero = destinoSms ?? telefono;
+        const resultado = await sms.enviar(numero);
+        if (resultado.ok) {
+          establecerReenviado(destinoSms !== null);
+          establecerDestinoSms(numero);
+          establecerCodigo('');
+        } else establecerErrorSms(resultado.error);
       }
+    } catch {
+      establecerErrorSms(accion === 'enviar' ? 'envio' : 'codigo');
     } finally {
       establecerIngresando(false);
     }
@@ -84,6 +92,7 @@ export function Ingresar({ alCrearCuenta, alIngresar }: PropiedadesIngresar) {
 
   function reiniciarSms() {
     establecerDestinoSms(null);
+    establecerReenviado(false);
     establecerCodigo('');
     establecerErrorSms(null);
   }
@@ -125,22 +134,46 @@ export function Ingresar({ alCrearCuenta, alIngresar }: PropiedadesIngresar) {
             {destinoSms ? (
               <>
                 <Text
+                  accessibilityLiveRegion="polite"
                   style={[tipografia.cuerpo, { color: colores.tintaSuave }]}
                 >
-                  {rellenar(t('ingresar.sms.enviado'), {
-                    telefono: destinoSms,
-                  })}
+                  {rellenar(
+                    t(
+                      reenviado
+                        ? 'ingresar.sms.reenviado'
+                        : 'ingresar.sms.enviado',
+                    ),
+                    {
+                      telefono: destinoSms,
+                    },
+                  )}
                 </Text>
                 <CampoTexto
                   alCambiar={(valor) => {
-                    establecerCodigo(valor);
+                    establecerCodigo(valor.replace(/\D/g, '').slice(0, 6));
                     establecerErrorSms(null);
                   }}
-                  error={errorSms ? t('ingresar.sms.errorCodigo') : undefined}
+                  autocompletar={Platform.select({
+                    android: 'sms-otp',
+                    ios: 'one-time-code',
+                  })}
+                  error={
+                    errorSms === 'codigo'
+                      ? t('ingresar.sms.errorCodigo')
+                      : undefined
+                  }
                   etiqueta={t('ingresar.sms.codigo')}
                   teclado="number-pad"
                   valor={codigo}
                 />
+                {errorSms === 'envio' && (
+                  <Text
+                    accessibilityLiveRegion="polite"
+                    style={[tipografia.pequeno, { color: colores.cancelado }]}
+                  >
+                    {t('ingresar.sms.errorReenvio')}
+                  </Text>
+                )}
               </>
             ) : (
               <CampoTexto
@@ -155,34 +188,57 @@ export function Ingresar({ alCrearCuenta, alIngresar }: PropiedadesIngresar) {
                       ? t('ingresar.sms.errorEnvio')
                       : undefined
                 }
+                autocompletar="tel"
                 etiqueta={t('ingresar.sms.telefono')}
                 teclado="phone-pad"
                 valor={telefono}
               />
             )}
             <BotonAccion
-              alPresionar={() => void continuarSms()}
+              alPresionar={() =>
+                void continuarSms(destinoSms ? 'verificar' : 'enviar')
+              }
               cargando={ingresando}
               deshabilitado={
-                destinoSms ? codigo.trim() === '' : telefono.trim() === ''
+                destinoSms ? codigo.length !== 6 : telefono.trim() === ''
               }
               etiqueta={t(
                 destinoSms ? 'ingresar.sms.verificar' : 'ingresar.sms.enviar',
               )}
             />
             {destinoSms && (
-              <Pressable
-                accessibilityRole="button"
-                disabled={ingresando}
-                onPress={reiniciarSms}
-                style={estilos.enlace}
-              >
-                <Text
-                  style={[tipografia.subtitulo, { color: colores.ambarTexto }]}
+              <>
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={ingresando}
+                  onPress={() => void continuarSms('enviar')}
+                  style={estilos.enlace}
                 >
-                  {t('ingresar.sms.otroCodigo')}
-                </Text>
-              </Pressable>
+                  <Text
+                    style={[
+                      tipografia.subtitulo,
+                      { color: colores.ambarTexto },
+                    ]}
+                  >
+                    {t('ingresar.sms.reenviar')}
+                  </Text>
+                </Pressable>
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={ingresando}
+                  onPress={reiniciarSms}
+                  style={estilos.enlace}
+                >
+                  <Text
+                    style={[
+                      tipografia.subtitulo,
+                      { color: colores.ambarTexto },
+                    ]}
+                  >
+                    {t('ingresar.sms.cambiarNumero')}
+                  </Text>
+                </Pressable>
+              </>
             )}
           </Bloque>
         ) : (

@@ -1720,7 +1720,11 @@ export const textos = {
       enviado: 'Enviamos un código a {telefono}.',
       codigo: 'Código de 6 dígitos',
       verificar: 'Verificar código',
-      otroCodigo: 'Cambiar número o pedir otro código',
+      cambiarNumero: 'Cambiar número',
+      reenviar: 'Reenviar código',
+      reenviado: 'Enviamos otro código a {telefono}.',
+      errorReenvio:
+        'No pudimos reenviar el código. Esperá un momento e intentá de nuevo.',
       usarClave: 'Entrar con contraseña',
       usarSms: 'Entrar con SMS',
       errorTelefono: 'Escribí un número nicaragüense válido.',

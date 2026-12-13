@@ -146,13 +146,59 @@ it('pide el código por sms y entra con el rol de la cuenta verificada', async (
   ).toBeTruthy();
   expect(alIngresar).not.toHaveBeenCalled();
 
-  await fireEvent.changeText(
-    pantalla.getByLabelText('Código de 6 dígitos'),
-    '012345',
-  );
+  const campoCodigo = pantalla.getByLabelText('Código de 6 dígitos');
+  const botonVerificar = pantalla.getByRole('button', {
+    name: 'Verificar código',
+  });
+  await fireEvent.changeText(campoCodigo, '012');
+  expect(botonVerificar.props.accessibilityState.disabled).toBe(true);
+  await fireEvent.changeText(campoCodigo, '012 345');
   await fireEvent.press(
     pantalla.getByRole('button', { name: 'Verificar código' }),
   );
   await waitFor(() => expect(alIngresar).toHaveBeenCalledWith('conductor'));
   expect(verificar).toHaveBeenCalledWith('88881234', '012345');
+});
+
+it('reenvía al mismo número y permite corregirlo sin disparar otro sms', async () => {
+  const enviar = jest
+    .fn<NonNullable<ServicioSesion['sms']>['enviar']>()
+    .mockResolvedValue({ ok: true, valor: undefined });
+  const verificar = jest.fn<NonNullable<ServicioSesion['sms']>['verificar']>();
+  const pantalla = await dibujar(
+    undefined,
+    {},
+    {
+      ...crearSesionLocal([]),
+      sms: { enviar, verificar },
+    },
+  );
+
+  await fireEvent.changeText(
+    pantalla.getByLabelText('Número de teléfono'),
+    '88881234',
+  );
+  await fireEvent.press(
+    pantalla.getByRole('button', { name: 'Enviar código por SMS' }),
+  );
+  await fireEvent.changeText(
+    await pantalla.findByLabelText('Código de 6 dígitos'),
+    '012345',
+  );
+  await fireEvent.press(
+    pantalla.getByRole('button', { name: 'Reenviar código' }),
+  );
+  expect(
+    await pantalla.findByText('Enviamos otro código a 88881234.'),
+  ).toBeTruthy();
+  expect(pantalla.getByLabelText('Código de 6 dígitos').props.value).toBe('');
+  expect(enviar).toHaveBeenNthCalledWith(2, '88881234');
+
+  await fireEvent.press(
+    pantalla.getByRole('button', { name: 'Cambiar número' }),
+  );
+  expect(pantalla.getByLabelText('Número de teléfono').props.value).toBe(
+    '88881234',
+  );
+  expect(enviar).toHaveBeenCalledTimes(2);
 });
