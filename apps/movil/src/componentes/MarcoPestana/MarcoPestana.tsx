@@ -1,6 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';
 import {
+  Platform,
   ScrollView,
   StyleSheet,
   type StyleProp,
@@ -41,6 +42,8 @@ export function MarcoPestana({
       />
       <ScrollView
         contentContainerStyle={estilos.desplazamiento}
+        automaticallyAdjustKeyboardInsets
+        keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         testID={testID}
